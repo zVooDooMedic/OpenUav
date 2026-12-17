@@ -1,0 +1,4 @@
+/target
+/sim/out/flight.csv
+*.tmp
+.DS_Store

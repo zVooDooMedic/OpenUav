@@ -214,17 +214,14 @@ impl<'a> Sim<'a> {
             );
         }
 
-        let person_inside = self.world.person.inside_room(
-            self.world.room_min,
-            self.world.room_max,
-            0.4,
-        );
+        let person_inside =
+            self.world
+                .person
+                .inside_room(self.world.room_min, self.world.room_max, 0.4);
 
         if self.landed {
             if let Some(at) = self.landed_at {
-                if self.t >= at + self.cfg.takeoff_delay
-                    && self.t < self.cfg.duration_s - 40.0
-                {
+                if self.t >= at + self.cfg.takeoff_delay && self.t < self.cfg.duration_s - 40.0 {
                     self.landed = false;
                     self.landed_at = None;
                     self.phase = Phase::Follow;
@@ -270,8 +267,7 @@ impl<'a> Sim<'a> {
             }
         }
 
-        if matches!(self.phase, Phase::Follow | Phase::Hold)
-            && self.t > self.cfg.duration_s - 40.0
+        if matches!(self.phase, Phase::Follow | Phase::Hold) && self.t > self.cfg.duration_s - 40.0
         {
             self.phase = Phase::Return;
             if let Some(out_t) = self.person_out_since {
@@ -450,19 +446,13 @@ impl<'a> Sim<'a> {
                 self.cfg.safety,
                 keepout,
             );
-            let clearance = self.world.clearance(Vec3::new(p.x, p.y, 1.0), self.cfg.drone_radius);
+            let clearance = self
+                .world
+                .clearance(Vec3::new(p.x, p.y, 1.0), self.cfg.drone_radius);
             let enough_clear = clearance > 1.3;
             let reachable = clear
                 && enough_clear
-                && plan_path(
-                    self.world,
-                    start,
-                    p,
-                    &dynamic,
-                    &options,
-                    self.fix.pos,
-                )
-                .is_some()
+                && plan_path(self.world, start, p, &dynamic, &options, self.fix.pos).is_some()
                 && plan_path(
                     self.world,
                     p,
@@ -475,11 +465,7 @@ impl<'a> Sim<'a> {
             if std::env::var_os("OPENUAV_DEBUG").is_some() {
                 eprintln!(
                     "tag candidate ({:.2},{:.2}) clear={} clear_dist={:.2} reachable={}",
-                    p.x,
-                    p.y,
-                    clear,
-                    clearance,
-                    reachable
+                    p.x, p.y, clear, clearance, reachable
                 );
             }
             if reachable {
@@ -515,8 +501,8 @@ impl<'a> Sim<'a> {
     }
 
     fn target_altitude(&self) -> f32 {
-        let dist = (self.goal.x - self.vehicle.state.pos.x)
-            .hypot(self.goal.y - self.vehicle.state.pos.y);
+        let dist =
+            (self.goal.x - self.vehicle.state.pos.x).hypot(self.goal.y - self.vehicle.state.pos.y);
         match self.phase {
             Phase::Recall | Phase::Return => {
                 if dist < 1.2 {
@@ -538,12 +524,7 @@ impl<'a> Sim<'a> {
     }
 
     fn record_frame(&mut self) {
-        let view: CameraView = perception::perceive(
-            self.world,
-            &self.vehicle.state,
-            32,
-            14,
-        );
+        let view: CameraView = perception::perceive(self.world, &self.vehicle.state, 32, 14);
         let pos = Vec2::new(self.vehicle.state.pos.x, self.vehicle.state.pos.y);
         if self
             .actual
@@ -557,7 +538,9 @@ impl<'a> Sim<'a> {
             }
         }
         let phone_distance = self.world.phone_distance(self.vehicle.state.pos);
-        let clearance = self.world.clearance(self.vehicle.state.pos, self.cfg.drone_radius);
+        let clearance = self
+            .world
+            .clearance(self.vehicle.state.pos, self.cfg.drone_radius);
         self.min_phone_distance = self.min_phone_distance.min(phone_distance);
         self.min_clearance = self.min_clearance.min(clearance);
         if phone_distance < 1.45 {
@@ -611,7 +594,8 @@ impl<'a> Sim<'a> {
         let min_clearance = if self.min_clearance.is_finite() {
             self.min_clearance
         } else {
-            self.world.clearance(self.vehicle.state.pos, self.cfg.drone_radius)
+            self.world
+                .clearance(self.vehicle.state.pos, self.cfg.drone_radius)
         };
         SimResult {
             frames: self.frames,

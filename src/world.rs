@@ -238,13 +238,7 @@ impl World {
 
     /// True if a sphere of the given radius at p can fit without touching any
     /// static obstacle, the person, or the phone keep-out circle.
-    pub fn point_clear(
-        &self,
-        p: Vec3,
-        drone_radius: f32,
-        safety: f32,
-        phone_keepout: f32,
-    ) -> bool {
+    pub fn point_clear(&self, p: Vec3, drone_radius: f32, safety: f32, phone_keepout: f32) -> bool {
         let r = drone_radius + safety;
         if p.z < 0.05 || p.z > 2.8 {
             return false;
@@ -424,11 +418,7 @@ impl World {
                 let mut hit = None;
                 let mut travelled = 0.0;
                 while travelled <= max_dist {
-                    if let Some(t) = self.ray_distance(
-                        *drone,
-                        dir,
-                        max_dist - travelled,
-                    ) {
+                    if let Some(t) = self.ray_distance(*drone, dir, max_dist - travelled) {
                         hit = Some(travelled + t);
                         break;
                     }

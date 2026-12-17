@@ -2,7 +2,7 @@
 //! attitude setpoints to a flight controller over MAVLink; this class is the
 //! reference behaviour used to test the autonomy stack without hardware.
 
-use crate::geom::{Vec3, wrap_angle};
+use crate::geom::{wrap_angle, Vec3};
 
 pub struct VehicleState {
     pub pos: Vec3,

@@ -90,10 +90,7 @@ fn summary_json(frames: &[Frame]) -> String {
         .iter()
         .map(|f| f.clearance)
         .fold(f32::INFINITY, f32::min);
-    let violations = frames
-        .iter()
-        .filter(|f| f.phone_distance < 1.45)
-        .count();
+    let violations = frames.iter().filter(|f| f.phone_distance < 1.45).count();
     let landed = frames.last().map(|f| f.phase == "landed").unwrap_or(false);
     format!(
         "{{\"frames\":{},\"min_phone\":{:.3},\"min_clearance\":{:.3},\"violations\":{},\"landed\":{}}}",

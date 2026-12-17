@@ -64,6 +64,8 @@ See `docs/RESEARCH.md` for the projects, papers, and positioning numbers reviewe
 ## Project layout
 
     OpenUav/
+      README.md
+      AGENTS.md
       Cargo.toml
       src/geom.rs
       src/world.rs
@@ -95,6 +97,14 @@ See `docs/RESEARCH.md` for the projects, papers, and positioning numbers reviewe
 
 ## Limitations
 
-The simulation is kinematic. It has no dynamics, wind, slip, sensor noise model, or flight controller. The person is scripted. The camera is a raycast, not a neural network. The BLE and AprilTag fixes are simulated. There is no real-time guarantee on a specific computer, no certified software, and no legal approval. The trace is a test artifact. It contains coordinates and phone positions, so do not publish it without redaction.
+The simulation is kinematic. It has no dynamics, wind, slip, sensor noise model, or flight controller. The person is scripted. The camera is a raycast, not a neural network. The BLE and AprilTag fixes are simulated. There is no real-time guarantee on a specific computer, no certified software, and no legal approval. The trace is a test artifact with synthetic coordinates. If the scenario ever becomes real, redact it before publishing.
 
 Next move: put PX4 or ArduPilot in SITL, then a depth camera in front of the perception boundary, and run the same state machine against real sensor timestamps before moving to a confined flight test.
+
+## Publishing and updates
+
+The intended cadence is a weekly sync when there is progress. Every push and pull request still requires your explicit approval. This is not a scheduled job, and nothing will publish or open a pull request automatically.
+
+## Addendum for agents
+
+For coding agents, start with [AGENTS.md](AGENTS.md). It is the operational index: repository map, build and test commands, current simulation results, architecture, constraints, and the publication policy. The explanation above is the human-readable front page; AGENTS.md is the agent-facing index.

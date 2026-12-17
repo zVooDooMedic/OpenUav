@@ -34,21 +34,10 @@ pub struct Grid {
 }
 
 impl Grid {
-    pub fn new(
-        world: &World,
-        options: &PlanOptions,
-        phone_pos: Vec3,
-        dynamic: &[Vec2],
-    ) -> Self {
+    pub fn new(world: &World, options: &PlanOptions, phone_pos: Vec3, dynamic: &[Vec2]) -> Self {
         let margin = 1.5;
-        let origin = Vec2::new(
-            world.room_min.x - margin,
-            world.room_min.y - margin,
-        );
-        let max = Vec2::new(
-            world.room_max.x + margin,
-            world.room_max.y + margin,
-        );
+        let origin = Vec2::new(world.room_min.x - margin, world.room_min.y - margin);
+        let max = Vec2::new(world.room_max.x + margin, world.room_max.y + margin);
         let width = ((max.x - origin.x) / options.resolution).ceil() as usize;
         let height = ((max.y - origin.y) / options.resolution).ceil() as usize;
         let mut blocked = vec![false; width * height];
@@ -59,8 +48,12 @@ impl Grid {
         for obstacle in &world.obstacles {
             let min = Vec2::new(obstacle.min.x, obstacle.min.y);
             let max = Vec2::new(obstacle.max.x, obstacle.max.y);
-            let x0 = ((min.x - r - origin.x) / options.resolution).floor().max(0.0) as usize;
-            let y0 = ((min.y - r - origin.y) / options.resolution).floor().max(0.0) as usize;
+            let x0 = ((min.x - r - origin.x) / options.resolution)
+                .floor()
+                .max(0.0) as usize;
+            let y0 = ((min.y - r - origin.y) / options.resolution)
+                .floor()
+                .max(0.0) as usize;
             let x1 = ((max.x + r - origin.x) / options.resolution).ceil() as usize;
             let y1 = ((max.y + r - origin.y) / options.resolution).ceil() as usize;
             for y in y0..=y1.min(height.saturating_sub(1)) {
@@ -93,8 +86,12 @@ impl Grid {
         }
 
         // Phone keep-out circle.
-        let x0 = ((phone_pos.x - phone_r - origin.x) / options.resolution).floor().max(0.0) as usize;
-        let y0 = ((phone_pos.y - phone_r - origin.y) / options.resolution).floor().max(0.0) as usize;
+        let x0 = ((phone_pos.x - phone_r - origin.x) / options.resolution)
+            .floor()
+            .max(0.0) as usize;
+        let y0 = ((phone_pos.y - phone_r - origin.y) / options.resolution)
+            .floor()
+            .max(0.0) as usize;
         let x1 = ((phone_pos.x + phone_r - origin.x) / options.resolution).ceil() as usize;
         let y1 = ((phone_pos.y + phone_r - origin.y) / options.resolution).ceil() as usize;
         for y in y0..=y1.min(height.saturating_sub(1)) {
@@ -281,7 +278,10 @@ pub fn astar(grid: &Grid, start: Vec2, goal: Vec2) -> Option<Vec<Vec2>> {
                 g[neighbour] = tentative;
                 parent[neighbour] = current.index;
                 let f = tentative + heuristic(grid.point(neighbour), grid.point(goal_idx));
-                open.push(OpenEntry { index: neighbour, f });
+                open.push(OpenEntry {
+                    index: neighbour,
+                    f,
+                });
             }
         }
     }

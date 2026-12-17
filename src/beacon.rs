@@ -35,8 +35,7 @@ impl RssiModel {
     }
 
     pub fn rssi_for_distance(&self, distance: f32) -> f32 {
-        self.tx_power_dbm
-            - 10.0 * self.path_loss_exponent * distance.max(0.1).log10()
+        self.tx_power_dbm - 10.0 * self.path_loss_exponent * distance.max(0.1).log10()
     }
 
     pub fn distance_from_rssi(&self, rssi: f32) -> f32 {
@@ -47,13 +46,7 @@ impl RssiModel {
 
 /// BLE fix. The caller supplies the bearing from an AoA array, a phone-app
 /// anchor, or another source; RSSI alone cannot produce a bearing.
-pub fn ble_fix(
-    drone: &Vec3,
-    phone: Vec3,
-    rssi: i16,
-    model: &RssiModel,
-    bearing: f32,
-) -> PhoneFix {
+pub fn ble_fix(drone: &Vec3, phone: Vec3, rssi: i16, model: &RssiModel, bearing: f32) -> PhoneFix {
     let true_distance = drone.distance(phone);
     let estimated_distance = model.distance_from_rssi(rssi as f32).max(0.2);
     let error = (estimated_distance - true_distance).abs();

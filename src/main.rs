@@ -75,7 +75,10 @@ fn main() {
     println!("  frames: {}", result.frames.len());
     println!("  landed: {}", result.landed);
     println!("  land distance: {:.2} m", result.land_distance);
-    println!("  min phone distance: {:.2} m (limit 1.50)", result.min_phone_distance);
+    println!(
+        "  min phone distance: {:.2} m (limit 1.50)",
+        result.min_phone_distance
+    );
     println!("  min obstacle clearance: {:.2} m", result.min_clearance);
     println!("  keep-out violations: {}", result.violations);
     println!("  failed: {}", result.failed);

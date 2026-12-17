@@ -28,7 +28,7 @@ fn main() {
         return;
     }
 
-    let mut seconds = 120.0_f32;
+    let mut seconds = 150.0_f32;
     let mut out = default_out();
     let mut preview = true;
     let mut i = 1;
